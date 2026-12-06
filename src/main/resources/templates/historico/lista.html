@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Histórico de consultas')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container">
+    <h1>Histórico de <span th:text="${paciente.nome}">Paciente</span></h1>
+    <p class="subtitulo">CPF <span th:text="${paciente.cpfFormatado}">000.000.000-00</span></p>
+
+    <section th:if="${!#lists.isEmpty(proximas)}">
+        <h2>Próximas consultas</h2>
+        <ul class="lista-simples">
+            <li th:each="p : ${proximas}">
+                <strong th:text="${#temporals.format(p.dataConsulta, 'dd/MM/yyyy HH:mm')}">01/01/2030 08:00</strong>
+                — <span th:text="${p.nomeMedico}">Dr. Fulano</span>
+                (<span th:text="${p.especialidade}">Especialidade</span>)
+            </li>
+        </ul>
+    </section>
+
+    <h2>Consultas realizadas</h2>
+    <form method="get" class="filtros" th:action="@{/pacientes/{id}/historico(id=${paciente.id})}">
+        <label>Período
+            <select name="periodo" onchange="this.form.submit()">
+                <option th:each="p : ${periodos}" th:value="${p.codigo}" th:text="${p.descricao}"
+                        th:selected="${p.codigo == periodoSelecionado}">Período</option>
+            </select>
+        </label>
+        <noscript><button class="btn" type="submit">Filtrar</button></noscript>
+    </form>
+
+    <table class="tabela" th:if="${!#lists.isEmpty(historico)}">
+        <thead>
+        <tr><th>Data</th><th>Médico</th><th>CRM</th><th>Especialidade</th><th>Receita</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${historico}">
+            <td th:text="${#temporals.format(c.dataConsulta, 'dd/MM/yyyy HH:mm')}">01/01/2030 08:00</td>
+            <td th:text="${c.nomeMedico}">Dr. Fulano</td>
+            <td th:text="${c.crmMedico}">CRM</td>
+            <td th:text="${c.especialidade}">Especialidade</td>
+            <td>
+                <a class="btn pequeno" th:if="${c.possuiReceita}" th:href="@{${c.urlDownloadPdf}}">Baixar PDF</a>
+                <span class="muted" th:unless="${c.possuiReceita}">Sem receita</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="vazio" th:if="${#lists.isEmpty(historico)}">Nenhuma consulta realizada neste período.</p>
+
+    <p><a class="btn secundario" th:href="@{/agendamento}">Agendar nova consulta</a></p>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

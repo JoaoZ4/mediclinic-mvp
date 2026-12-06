@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cadastro de paciente')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+
+<main class="container">
+    <h1>Cadastro de novo paciente</h1>
+    <p class="subtitulo">Campos com * são obrigatórios. O CPF é validado e não pode se repetir.</p>
+
+    <form th:action="@{/pacientes}" th:object="${pacienteForm}" method="post" class="formulario" novalidate>
+
+        <div class="alerta erro" th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="erroGlobal : ${#fields.globalErrors()}" th:text="${erroGlobal}">erro</p>
+        </div>
+
+        <label>Nome completo *
+            <input type="text" th:field="*{nome}" th:errorclass="invalido" maxlength="120">
+            <small class="msg-erro" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">erro</small>
+        </label>
+
+        <label>CPF *
+            <input type="text" th:field="*{cpf}" th:errorclass="invalido" placeholder="000.000.000-00" maxlength="14">
+            <small class="msg-erro" th:if="${#fields.hasErrors('cpf')}" th:errors="*{cpf}">erro</small>
+        </label>
+
+        <label>Data de nascimento *
+            <input type="date" th:field="*{dataNascimento}" th:errorclass="invalido">
+            <small class="msg-erro" th:if="${#fields.hasErrors('dataNascimento')}" th:errors="*{dataNascimento}">erro</small>
+        </label>
+
+        <label>Telefone *
+            <input type="text" th:field="*{telefone}" th:errorclass="invalido" placeholder="(00) 00000-0000" maxlength="20">
+            <small class="msg-erro" th:if="${#fields.hasErrors('telefone')}" th:errors="*{telefone}">erro</small>
+        </label>
+
+        <label>E-mail
+            <input type="text" th:field="*{email}" th:errorclass="invalido" placeholder="nome@exemplo.com" maxlength="120">
+            <small class="msg-erro" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">erro</small>
+        </label>
+
+        <label>Convênio
+            <select th:field="*{convenioId}">
+                <option value="">Particular (sem convênio)</option>
+                <option th:each="c : ${convenios}" th:value="${c.id}" th:text="${c.nome}">Convênio</option>
+            </select>
+        </label>
+
+        <button class="btn" type="submit">Cadastrar paciente</button>
+        <a class="btn secundario" th:href="@{/pacientes}">Cancelar</a>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

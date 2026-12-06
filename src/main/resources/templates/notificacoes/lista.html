@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Notificações')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+
+<main class="container">
+    <h1>Notificações enviadas</h1>
+    <p class="subtitulo">No MVP o envio é simulado: cada confirmação de agendamento fica registrada aqui
+        (e-mail, ou SMS quando o paciente não tem e-mail).</p>
+
+    <table class="tabela" th:if="${!#lists.isEmpty(notificacoes)}">
+        <thead>
+        <tr><th>Quando</th><th>Canal</th><th>Destinatário</th><th>Assunto</th><th>Mensagem</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="n : ${notificacoes}">
+            <td th:text="${#temporals.format(n.enviadaEm, 'dd/MM/yyyy HH:mm')}">01/01/2030 08:00</td>
+            <td th:text="${n.canal}">E-MAIL</td>
+            <td th:text="${n.destinatario}">destino</td>
+            <td th:text="${n.assunto}">assunto</td>
+            <td th:text="${n.mensagem}">mensagem</td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="vazio" th:if="${#lists.isEmpty(notificacoes)}">Nenhuma notificação enviada ainda. Agende uma consulta para gerar a primeira.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

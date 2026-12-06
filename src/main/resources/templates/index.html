@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Início')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container">
+    <section class="hero">
+        <h1>Sua consulta, sem precisar ligar para a clínica</h1>
+        <p>Cadastre-se, escolha o médico por especialidade e convênio, marque o melhor horário
+            e consulte depois o histórico de consultas e receitas em PDF.</p>
+    </section>
+
+    <div class="grade">
+        <a class="cartao" th:href="@{/pacientes/novo}">
+            <div class="icone">📝</div>
+            <h3>Cadastrar paciente</h3>
+            <p class="muted">Recepção: dados pessoais e convênio, com validação de CPF.</p>
+        </a>
+        <a class="cartao" th:href="@{/agendamento}">
+            <div class="icone">📅</div>
+            <h3>Agendar consulta</h3>
+            <p class="muted">Filtre médicos, veja só os horários livres e receba a confirmação.</p>
+        </a>
+        <a class="cartao" th:href="@{/historico}">
+            <div class="icone">📋</div>
+            <h3>Meu histórico</h3>
+            <p class="muted">Consultas realizadas por período e receitas médicas em PDF.</p>
+        </a>
+        <a class="cartao" th:href="@{/pacientes}">
+            <div class="icone">👥</div>
+            <h3>Pacientes cadastrados</h3>
+            <p class="muted">Lista da recepção com CPF, contato e convênio.</p>
+        </a>
+    </div>
+
+    <p class="dica">Para testar: o CPF <strong>529.982.247-25</strong> (Maria Silva) já tem histórico de consultas e receitas.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

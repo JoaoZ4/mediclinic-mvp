@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agendar consulta')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container">
+    <h1>Agendar consulta</h1>
+    <p class="subtitulo">Passo 1 de 2 — escolha a especialidade e o convênio para ver os médicos que atendem.</p>
+
+    <form method="get" th:action="@{/agendamento}" class="filtros">
+        <label>Especialidade
+            <select name="especialidadeId">
+                <option value="">Todas</option>
+                <option th:each="e : ${especialidades}" th:value="${e.id}" th:text="${e.nome}"
+                        th:selected="${e.id == especialidadeId}">Especialidade</option>
+            </select>
+        </label>
+        <label>Convênio
+            <select name="convenioId">
+                <option value="">Qualquer (inclui particular)</option>
+                <option th:each="c : ${convenios}" th:value="${c.id}" th:text="${c.nome}"
+                        th:selected="${c.id == convenioId}">Convênio</option>
+            </select>
+        </label>
+        <button class="btn" type="submit">Buscar médicos</button>
+    </form>
+
+    <div class="grade">
+        <article class="cartao" th:each="m : ${medicos}">
+            <h3 th:text="${m.nome}">Dr. Fulano</h3>
+            <p class="muted" th:text="${m.especialidade.nome} + ' · ' + ${m.crm}">Especialidade · CRM</p>
+            <p>
+                <span class="chip" th:each="c : ${m.convenios}" th:text="${c.nome}">Convênio</span>
+            </p>
+            <a class="btn" th:href="@{/agendamento/medicos/{id}(id=${m.id})}">Ver horários livres</a>
+        </article>
+    </div>
+    <p class="vazio" th:if="${#lists.isEmpty(medicos)}">Nenhum médico encontrado para esses filtros.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

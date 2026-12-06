@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pacientes')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container">
+    <h1>Pacientes cadastrados</h1>
+    <p class="subtitulo">Visão da recepção.</p>
+    <p><a class="btn" th:href="@{/pacientes/novo}">+ Novo paciente</a></p>
+
+    <table class="tabela" th:if="${!#lists.isEmpty(pacientes)}">
+        <thead>
+        <tr>
+            <th>Nome</th><th>CPF</th><th>Nascimento</th><th>Telefone</th><th>E-mail</th><th>Convênio</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${pacientes}">
+            <td th:text="${p.nome}">Nome</td>
+            <td th:text="${p.cpfFormatado}">000.000.000-00</td>
+            <td th:text="${#temporals.format(p.dataNascimento, 'dd/MM/yyyy')}">01/01/2000</td>
+            <td th:text="${p.telefone}">(00) 00000-0000</td>
+            <td th:text="${p.email} ?: '—'">email</td>
+            <td th:text="${p.convenio != null} ? ${p.convenio.nome} : 'Particular'">Convênio</td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="vazio" th:if="${#lists.isEmpty(pacientes)}">Nenhum paciente cadastrado ainda.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

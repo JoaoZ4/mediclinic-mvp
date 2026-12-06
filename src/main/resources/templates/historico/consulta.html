@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Meu histórico')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+
+<main class="container">
+    <h1>Meu histórico de consultas</h1>
+    <p class="subtitulo">Informe o seu CPF para ver as consultas realizadas e baixar as receitas em PDF.</p>
+
+    <div class="alerta erro" th:if="${erro}" th:text="${erro}"></div>
+
+    <form method="get" th:action="@{/historico}" class="filtros">
+        <label>CPF
+            <input type="text" name="cpf" th:value="${cpfInformado}" placeholder="000.000.000-00" maxlength="14" required>
+        </label>
+        <button class="btn" type="submit">Consultar</button>
+    </form>
+    <p class="dica">Dica para o teste: Maria Silva — 529.982.247-25.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

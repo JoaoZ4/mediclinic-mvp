@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Horários disponíveis')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container">
+    <a class="voltar" th:href="@{/agendamento}">← Voltar para a busca de médicos</a>
+    <h1 th:text="${medico.nome}">Dr. Fulano</h1>
+    <p class="subtitulo" th:text="${medico.especialidade.nome} + ' · ' + ${medico.crm}">Especialidade · CRM</p>
+    <p class="subtitulo">Passo 2 de 2 — escolha o dia e o horário. Só aparecem horários livres.</p>
+
+    <form method="get" th:action="@{/agendamento/medicos/{id}(id=${medico.id})}" class="filtros">
+        <label>Data
+            <input type="date" name="data" th:value="${data}" th:min="${dataMinima}" th:max="${dataMaxima}">
+        </label>
+        <button class="btn secundario" type="submit">Ver horários</button>
+    </form>
+
+    <form method="post" th:action="@{/agendamento}" class="formulario" th:if="${!#lists.isEmpty(horarios)}">
+        <input type="hidden" name="medicoId" th:value="${medico.id}">
+
+        <fieldset>
+            <legend>Horários livres em <span th:text="${#temporals.format(data, 'dd/MM/yyyy')}">01/01/2030</span></legend>
+            <div class="horarios">
+                <label class="horario" th:each="h : ${horarios}">
+                    <input type="radio" name="dataHora" th:value="${h}" required>
+                    <span th:text="${#temporals.format(h, 'HH:mm')}">08:00</span>
+                </label>
+            </div>
+        </fieldset>
+
+        <label>Seu CPF *
+            <input type="text" name="cpf" th:value="${cpfInformado}" placeholder="000.000.000-00" maxlength="14" required>
+        </label>
+        <p class="dica">Ainda não tem cadastro? <a th:href="@{/pacientes/novo}">Cadastre-se aqui</a> e volte.</p>
+
+        <button class="btn" type="submit">Confirmar agendamento</button>
+    </form>
+
+    <p class="vazio" th:if="${#lists.isEmpty(horarios)}">Nenhum horário livre nesta data. Escolha outro dia.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

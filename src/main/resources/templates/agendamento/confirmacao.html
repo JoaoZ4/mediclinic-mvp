@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Consulta agendada')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topo}"></header>
+
+<main class="container">
+    <div class="cartao confirmacao">
+        <h1>Consulta agendada!</h1>
+        <p class="muted">Guarde os dados abaixo.</p>
+        <dl class="detalhes">
+            <dt>Paciente</dt>
+            <dd th:text="${consulta.paciente.nome}">Maria</dd>
+            <dt>Médico</dt>
+            <dd th:text="${consulta.medico.nome}">Dr. Fulano</dd>
+            <dt>Especialidade</dt>
+            <dd th:text="${consulta.medico.especialidade.nome}">Cardiologia</dd>
+            <dt>Data e hora</dt>
+            <dd th:text="${#temporals.format(consulta.dataHora, 'dd/MM/yyyy HH:mm')}">01/01/2030 08:00</dd>
+            <dt>Protocolo</dt>
+            <dd th:text="'#' + ${consulta.id}">#1</dd>
+        </dl>
+    </div>
+
+    <p class="dica">Enviamos a confirmação (envio simulado no MVP). Veja em
+        <a th:href="@{/notificacoes}">Notificações</a>.</p>
+
+    <p>
+        <a class="btn" th:href="@{/pacientes/{id}/historico(id=${consulta.paciente.id})}">Ver meu histórico</a>
+        <a class="btn secundario" th:href="@{/agendamento}">Agendar outra consulta</a>
+    </p>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>
