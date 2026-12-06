@@ -8,7 +8,7 @@ Esta tabela liga cada tópico pedido ao material disponível.
 | **Contextualização** (problema, solução, público, funcionalidades) | [README](../README.md) | — |
 | **Trabalho em equipe e versionamento** | Repositório GitHub, commits, branches, PRs | Prints reais do histórico do GitHub, divisão de responsabilidades de cada integrante, desafios e benefícios do trabalho colaborativo |
 | **Metodologias ágeis e gerenciamento** | [User Stories com critérios de aceitação e status](user-stories.md) | Metodologia adotada (Scrum/Kanban), print do quadro de tarefas real e como as histórias foram priorizadas |
-| **Prototipação e modelagem** | [Casos de uso, classes, camadas e sequência](arquitetura.md) | Protótipos do Figma e o diagrama de casos de uso já feito pelo grupo; explicar como ajudaram a implementar |
+| **Prototipação e modelagem** | [Casos de uso, classes, camadas e sequência](arquitetura.md) | Protótipo clicável no Figma (link no [README](../README.md#protótipo-das-telas-figma), feito em 06/12/2026 a partir do MVP) e o diagrama de casos de uso já feito pelo grupo; explicar como ajudaram a implementar |
 | **Arquitetura e boas práticas** | [Arquitetura, padrões e decisões](arquitetura.md); código em `src/main/java` | Escolher 2 ou 3 trechos de código para mostrar nos slides |
 | **Qualidade e testes** | [Estratégia, resultados e cobertura](testes.md); `target/site/jacoco/index.html` | Print do terminal com `Tests run: 88` |
 | **Demonstração do MVP** | [Roteiro da demo](roteiro-demo.md); [rastreabilidade requisito × funcionalidade](user-stories.md) | Ensaiar; gravar vídeo de reserva |

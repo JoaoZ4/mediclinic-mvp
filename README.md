@@ -23,6 +23,14 @@ recebe a confirmação e depois consulta o histórico de consultas com as receit
 
 O detalhamento critério a critério está em [docs/user-stories.md](docs/user-stories.md).
 
+## Protótipo das telas (Figma)
+
+[**MediClinic MVP · Protótipo das telas**](https://www.figma.com/design/7qTFTN9ic7uxGYsyEPkbmS/MediClinic-MVP-%C2%B7-Prot%C3%B3tipo-das-telas?node-id=2-88):
+7 telas (início, cadastro de paciente, erro de CPF duplicado, busca de médicos, horários e agendamento,
+confirmação, histórico e receitas) montadas no Figma com auto-layout e componentes, ligadas entre si
+como protótipo clicável (modo *Present*). O arquivo é de 06/12/2026 e foi montado a partir das telas
+do MVP; qualquer pessoa com o link abre, sem login.
+
 ## Como executar
 
 Pré-requisito: **JDK 17 ou superior** (testado com JDK 26). Não precisa instalar o Maven: o projeto traz o Maven Wrapper.
