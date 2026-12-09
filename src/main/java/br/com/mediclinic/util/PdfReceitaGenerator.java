@@ -58,7 +58,7 @@ public class PdfReceitaGenerator {
                 }
 
                 linhaFixa(tela, normal, 8, 40f,
-                        "Documento de demonstração gerado pelo MVP MediClinic. Sem validade legal.");
+                        "Documento gerado eletronicamente pelo sistema MediClinic.");
             }
 
             documento.save(saida);

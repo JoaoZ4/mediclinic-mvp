@@ -6,8 +6,8 @@
 
 <main class="container">
     <h1>Notificações enviadas</h1>
-    <p class="subtitulo">No MVP o envio é simulado: cada confirmação de agendamento fica registrada aqui
-        (e-mail, ou SMS quando o paciente não tem e-mail).</p>
+    <p class="subtitulo">Confirmações de agendamento enviadas aos pacientes
+        (por e-mail ou, quando o paciente não tem e-mail, por SMS).</p>
 
     <table class="tabela" th:if="${!#lists.isEmpty(notificacoes)}">
         <thead>

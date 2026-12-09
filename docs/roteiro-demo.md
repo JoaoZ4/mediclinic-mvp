@@ -25,6 +25,20 @@
 | 12 | Clicar em **Baixar PDF** | Receita em PDF com paciente, médico e prescrição; uma consulta mostra "Sem receita" | US-03 |
 | 13 | Mostrar o terminal com os testes | 88 testes, 0 falhas, ~97% de cobertura | Qualidade |
 
+## Avisos que não aparecem mais na tela (diga em voz alta durante a demonstração)
+
+A aplicação está com cara de produção: não há textos de ajuda nem avisos de teste nas telas. O que antes estava
+escrito na interface agora fica aqui, para vocês falarem quando for o momento.
+
+| Onde | O que dizer |
+|---|---|
+| Página inicial | Os dados são fictícios e carregados ao subir o sistema: 4 especialidades, 3 convênios, 6 médicos e 2 pacientes. Para o histórico, usem a **Maria Silva, CPF 529.982.247-25** (4 consultas e 3 receitas); o **João Souza, CPF 111.444.777-35**, não tem e-mail, então a confirmação dele vai por SMS. |
+| Cadastro de paciente | O CPF é validado pelos dígitos verificadores (não só pelo formato) e **não pode se repetir**: existe a checagem no serviço e uma restrição única no banco. |
+| Lista de pacientes | É a visão da recepção: CPF, contato e convênio de quem já foi cadastrado. |
+| Confirmação e Notificações | O envio de e-mail e SMS é **simulado**: a confirmação fica registrada na tela Notificações (e-mail, ou SMS quando o paciente não tem e-mail). Trocar por envio real é criar outra implementação de `EnviadorDeNotificacao`. |
+| Receita em PDF | Gerada na hora a partir da consulta, sem assinatura digital. Só o paciente dono da consulta consegue baixar. |
+| Rodapé / geral | Banco em memória: ao reiniciar, os dados voltam ao estado inicial. |
+
 ## Perguntas que o professor pode fazer (e respostas curtas)
 
 - **Por que Observer para a notificação?** O agendamento não deve saber como nem se alguém é notificado; e a confirmação só sai depois do commit, então agendamento que falha não notifica.
